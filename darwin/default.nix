@@ -32,6 +32,12 @@
     trust.taps = [ "nikitabobko/tap" "driceroland/tap" ];
   };
 
+  # nix-homebrew's setup step runs `brew trust` under `sudo`, which drops the
+  # environment, so a plain env var would not reach it. Homebrew also reads this file.
+  environment.etc."homebrew/brew.env".text = ''
+    HOMEBREW_GIT_PATH=${pkgs.git}/bin/git
+  '';
+
   homebrew = {
     enable = true;
     taps = builtins.attrNames config.nix-homebrew.taps;
@@ -43,9 +49,6 @@
       "driceroland/tap/search"
     ];
     onActivation = {
-      # Use Nix's git instead of letting Homebrew install its own git formula
-      # (it does that whenever there are no Xcode Command Line Tools).
-      extraEnv.HOMEBREW_GIT_PATH = "${pkgs.git}/bin/git";
       autoUpdate = false;
       upgrade = false;
       # Remove casks that are no longer listed (never `zap`, so app data survives).
