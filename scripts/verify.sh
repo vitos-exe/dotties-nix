@@ -22,7 +22,7 @@ check "nix"            "command -v nix"
 check "darwin-rebuild" "command -v darwin-rebuild"
 
 section "Dotfiles are in place"
-for f in .tmux.conf .aerospace.toml .docker/config.json \
+for f in .tmux.conf .docker/config.json \
          "Library/Application Support/com.mitchellh.ghostty/config" \
          "Library/Application Support/lazygit/config.yml" \
          .config/git/config .zshrc .zshenv; do
@@ -62,10 +62,17 @@ check "nvim has no startup errors" '[ -z "$(perl -e "alarm 60; exec @ARGV" nvim 
 
 section "Homebrew (GUI apps)"
 check "brew works"              'brew --version'
-for a in Ghostty Spotify Chromium AeroSpace Search; do
+for a in Ghostty Spotify Chromium Search; do
   [ -d "/Applications/$a.app" ] && ok "$a.app installed" || bad "$a.app missing"
 done
 find "/Library/Fonts/Nix Fonts" -iname 'HackNerdFont-Regular.ttf' 2>/dev/null | grep -q . && ok "Hack Nerd Font installed" || bad "Hack Nerd Font missing"
+
+section "Services"
+check "aerospace is installed"  'command -v aerospace'
+check "aerospace launchd agent" 'launchctl print gui/$(id -u)/org.nixos.aerospace >/dev/null 2>&1 || ls /Library/LaunchAgents/org.nixos.aerospace.plist'
+check "tailscale cli"           'tailscale version'
+check "tailscaled is running"   'pgrep -x tailscaled'
+check "nix gc is scheduled"     'ls /Library/LaunchDaemons | grep -q nix-gc'
 
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"

@@ -18,10 +18,6 @@
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     # Third-party cask taps (non-flake inputs, so they are pinned in flake.lock).
-    homebrew-aerospace = {
-      url = "github:nikitabobko/homebrew-tap";
-      flake = false;
-    };
     homebrew-search = {
       url = "github:driceroland/homebrew-tap";
       flake = false;

@@ -34,7 +34,7 @@ If step 3 stops with `Unexpected files in /etc`, move the named file aside
 | `flake.nix` | inputs and the two hosts (`macbook`, `tart`) |
 | `darwin/` | system level: Nix settings, fonts, Homebrew casks and taps |
 | `home/` | user level: CLI packages, git, zsh (oh-my-zsh + pure), neovim (`home/neovim/`, no dotfiles), dotfile links |
-| `dotfiles/` | raw config files linked into `$HOME` (fish, ghostty, lazygit, tmux, aerospace) |
+| `dotfiles/` | raw config files linked into `$HOME` (fish, ghostty, lazygit, tmux) |
 | `scripts/verify.sh` | post-install checks |
 
 ## Notes

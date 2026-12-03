@@ -1,7 +1,7 @@
 # System-level configuration (nix-darwin): Nix itself, Homebrew casks, fonts.
 { config, pkgs, inputs, user, ... }:
 {
-  imports = [ ./macos.nix ];
+  imports = [ ./macos.nix ./aerospace.nix ./services.nix ];
 
   system.stateVersion = 6;
   system.primaryUser = user;
@@ -10,6 +10,12 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.optimise.automatic = true;
+  # Weekly cleanup of old generations and unused store paths.
+  nix.gc = {
+    automatic = true;
+    interval = { Weekday = 0; Hour = 3; Minute = 0; };
+    options = "--delete-older-than 30d";
+  };
 
   users.users.${user}.home = "/Users/${user}";
 
@@ -27,11 +33,10 @@
     autoMigrate = true;
     mutableTaps = false;
     taps = {
-      "nikitabobko/homebrew-tap" = inputs.homebrew-aerospace;
       "driceroland/homebrew-tap" = inputs.homebrew-search;
     };
     # Homebrew requires explicit trust for non-official taps.
-    trust.taps = [ "nikitabobko/tap" "driceroland/tap" ];
+    trust.taps = [ "driceroland/tap" ];
   };
 
   # nix-homebrew's setup step runs `brew trust` under `sudo`, which drops the
@@ -47,7 +52,6 @@
       "ghostty@tip"
       "spotify"
       "ungoogled-chromium"
-      "nikitabobko/tap/aerospace"
       "driceroland/tap/search"
     ];
     onActivation = {

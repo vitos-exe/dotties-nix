@@ -66,7 +66,6 @@ in
   # Read-only (store) links: nothing writes to these at runtime.
   home.file = {
     ".tmux.conf".source = ../dotfiles/.tmux.conf;
-    ".aerospace.toml".source = ../dotfiles/.aerospace.toml;
     "Library/Application Support/com.mitchellh.ghostty/config".source = ../dotfiles/ghostty/config;
     # Only config.yml: lazygit writes state.yml etc. next to it.
     "Library/Application Support/lazygit/config.yml".source = ../dotfiles/lazygit/config.yml;
