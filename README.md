@@ -33,8 +33,8 @@ If step 3 stops with `Unexpected files in /etc`, move the named file aside
 | --- | --- |
 | `flake.nix` | inputs and the two hosts (`macbook`, `tart`) |
 | `darwin/` | system level: Nix settings, fonts, Homebrew casks and taps |
-| `home/` | user level: CLI packages, git, zsh (oh-my-zsh + pure), dotfile links |
-| `dotfiles/` | raw config files linked into `$HOME` (nvim, fish, ghostty, lazygit, tmux, aerospace) |
+| `home/` | user level: CLI packages, git, zsh (oh-my-zsh + pure), neovim (`home/neovim/`, no dotfiles), dotfile links |
+| `dotfiles/` | raw config files linked into `$HOME` (fish, ghostty, lazygit, tmux, aerospace) |
 | `scripts/verify.sh` | post-install checks |
 
 ## Notes
@@ -42,8 +42,7 @@ If step 3 stops with `Unexpected files in /etc`, move the named file aside
 - **mise is gone.** The `brew:` packages are Nix packages (`home/default.nix`); only GUI apps
   that nixpkgs lacks for macOS stay on Homebrew, as casks (`darwin/default.nix`). Homebrew itself
   is installed and pinned by nix-homebrew, including the two third-party taps.
-- **Live links.** `~/.config/nvim` and `~/.config/fish` point into the checkout, because
-  lazy.nvim and fisher write into them. Everything else is a read-only link into the Nix store,
+- **Live link.** `~/.config/fish` points into the checkout, because fisher writes into it. Everything else is a read-only link into the Nix store,
   so edit those files here and re-run `darwin-rebuild switch`.
 - **`~/.docker/config.json`** is read-only for the same reason, so `docker login` can't store
   credentials in it. Use a credential helper, or drop the file from `home/default.nix`.

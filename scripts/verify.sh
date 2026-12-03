@@ -28,11 +28,10 @@ for f in .tmux.conf .aerospace.toml .docker/config.json \
          .config/git/config .zshrc .zshenv; do
   [ -e "$HOME/$f" ] && ok "~/$f" || bad "~/$f missing"
 done
-for d in .config/nvim .config/fish; do
+for d in .config/fish; do
   t=$(readlink -f "$HOME/$d" || true)
   case "$t" in */.config/dotties-nix/dotfiles/*) ok "~/$d -> repo checkout (live)";; *) bad "~/$d should link into the checkout (is: ${t:-not a symlink})";; esac
 done
-[ -f "$HOME/.config/nvim/init.lua" ] && ok "nvim init.lua readable through the link" || bad "nvim init.lua not readable"
 
 section "zsh"
 check "login shell is zsh"                   '[ "$(dscl . -read /Users/$USER UserShell | awk "{print \$2}")" = /bin/zsh ]'
@@ -57,7 +56,9 @@ check "git: push.autoSetupRemote" '[ "$(git config push.autoSetupRemote)" = true
 check "tmux parses ~/.tmux.conf" 'tmux -f ~/.tmux.conf -L verify new-session -d "sleep 2" && tmux -L verify kill-server'
 # fisher-init.fish asks "install Fisher? (y/n)" on first start; skip that prompt here.
 check "fish starts and reads config" 'FISHER_BEING_INSTALLED=1 fish -c "echo fish-ok" </dev/null | grep -q fish-ok'
-check "nvim starts headless"    'perl -e "alarm 180; exec @ARGV" nvim --headless "+lua io.stdout:write(vim.version().major)" +qa </dev/null 2>&1 | grep -q "[0-9]"'
+check "nvim starts headless"    'perl -e "alarm 60; exec @ARGV" nvim --headless "+lua io.stdout:write(vim.version().major)" +qa </dev/null 2>&1 | grep -q "[0-9]"'
+check "nvim plugins load, language servers on PATH" 'perl -e "alarm 60; exec @ARGV" nvim --headless "+luafile $HOME/.config/dotties-nix/scripts/verify-nvim.lua" +qa </dev/null 2>&1 | grep -q "^ALL-OK$"'
+check "nvim has no startup errors" '[ -z "$(perl -e "alarm 60; exec @ARGV" nvim --headless +qa </dev/null 2>&1)" ]'
 
 section "Homebrew (GUI apps)"
 check "brew works"              'brew --version'
@@ -65,6 +66,7 @@ for a in Ghostty Spotify Chromium AeroSpace Search; do
   [ -d "/Applications/$a.app" ] && ok "$a.app installed" || bad "$a.app missing"
 done
 find "/Library/Fonts/Nix Fonts" -iname 'HackNerdFont-Regular.ttf' 2>/dev/null | grep -q . && ok "Hack Nerd Font installed" || bad "Hack Nerd Font missing"
+
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

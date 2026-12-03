@@ -1,8 +1,6 @@
 **/.DS_Store
 result
 
-# nvim: lazy.nvim lockfile is written at runtime
-dotfiles/.config/nvim/lazy-lock.json
 
 # fish: this directory is linked live into ~/.config/fish, and fisher writes its
 # plugin files (functions, completions, conf.d, fish_variables) next to ours.

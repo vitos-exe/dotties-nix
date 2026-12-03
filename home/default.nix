@@ -5,7 +5,7 @@ let
   live = path: config.lib.file.mkOutOfStoreSymlink "${repoPath}/${path}";
 in
 {
-  imports = [ ./zsh.nix ];
+  imports = [ ./zsh.nix ./neovim ];
 
   home.stateVersion = "26.05";
   home.username = user;
@@ -28,7 +28,6 @@ in
     gh
     glow
     lazygit
-    neovim
     nodejs
     ripgrep
     ruby
@@ -80,9 +79,8 @@ in
     };
   };
 
-  # Live links into the checkout: lazy.nvim and fisher write into these dirs.
+  # Live links into the checkout: fisher writes into this dir.
   xdg.configFile = {
-    "nvim".source = live "dotfiles/.config/nvim";
     "fish".source = live "dotfiles/.config/fish";
   };
 }
