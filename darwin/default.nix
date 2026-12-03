@@ -1,7 +1,7 @@
 # System-level configuration (nix-darwin): Nix itself, Homebrew casks, fonts.
 { config, pkgs, inputs, user, ... }:
 {
-  imports = [ ./macos.nix ./aerospace.nix ./services.nix ];
+  imports = [ ./macos.nix ./aerospace.nix ./services.nix ./security.nix ];
 
   system.stateVersion = 6;
   system.primaryUser = user;

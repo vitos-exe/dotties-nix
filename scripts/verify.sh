@@ -72,6 +72,8 @@ check "aerospace is installed"  'command -v aerospace'
 check "aerospace launchd agent" 'launchctl print gui/$(id -u)/org.nixos.aerospace >/dev/null 2>&1 || ls /Library/LaunchAgents/org.nixos.aerospace.plist'
 check "tailscale cli"           'tailscale version'
 check "tailscaled is running"   'pgrep -x tailscaled'
+check "sudo accepts Touch ID (pam_tid)" 'grep -q pam_tid /etc/pam.d/sudo_local'
+check "sudo still works"        'sudo -k; sudo -n true'
 check "nix gc is scheduled"     'ls /Library/LaunchDaemons | grep -q nix-gc'
 
 
